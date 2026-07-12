@@ -1,0 +1,108 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "links": [],
+  "panels": [
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "Prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "targets": [
+        {
+          "expr": "sum by (genre, cache) (rate(book_search_requests_total[1m]))",
+          "legendFormat": "{{genre}} / {{cache}}",
+          "refId": "A"
+        }
+      ],
+      "title": "Search Rate by Genre and Cache",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "Prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "id": 2,
+      "targets": [
+        {
+          "expr": "sum by (genre, cache) (rate(book_search_latency_ms_sum[1m])) / sum by (genre, cache) (rate(book_search_latency_ms_count[1m]))",
+          "legendFormat": "{{genre}} / {{cache}}",
+          "refId": "A"
+        }
+      ],
+      "title": "Average Search Latency",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "tempo",
+        "uid": "Tempo"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 24,
+        "x": 0,
+        "y": 8
+      },
+      "id": 3,
+      "targets": [
+        {
+          "query": "{ resource.service.name = \"shelf-signal\" && name = \"catalog.search\" }",
+          "queryType": "traceql",
+          "refId": "A"
+        }
+      ],
+      "title": "Catalog Search Traces",
+      "type": "traces"
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 39,
+  "tags": [
+    "books",
+    "opentelemetry"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "ShelfSignal Investigation",
+  "uid": "shelf-signal-investigation",
+  "version": 1,
+  "weekStart": ""
+}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ShelfSignal</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace">
+        <div class="masthead">
+          <p class="eyebrow">Book Observability Lab</p>
+          <h1>ShelfSignal</h1>
+          <p>Search a fictional book collection, create traces, and follow latency through Grafana.</p>
+        </div>
+
+        <form class="search" id="searchForm">
+          <label>
+            <span>Search</span>
+            <input id="query" name="query" type="search" value="city" autocomplete="off">
+          </label>
+          <label>
+            <span>Genre</span>
+            <select id="genre" name="genre">
+              <option value="all">All genres</option>
+            </select>
+          </label>
+          <button type="submit">Run search</button>
+        </form>
+
+        <div class="summary" id="summary">
+          <div>
+            <strong>Cache</strong>
+            <span id="cacheState">waiting</span>
+          </div>
+          <div>
+            <strong>Latency</strong>
+            <span id="latency">0 ms</span>
+          </div>
+          <div>
+            <strong>Results</strong>
+            <span id="resultCount">0</span>
+          </div>
+        </div>
+
+        <section>
+          <div class="section-title">
+            <h2>Results</h2>
+            <button id="fictionButton" type="button">Trigger fiction slowdown</button>
+          </div>
+          <div class="results" id="results"></div>
+        </section>
+      </section>
+
+      <aside class="notes">
+        <h2>Investigation Trail</h2>
+        <ol>
+          <li>Run a few technology searches and notice the cache stabilizes.</li>
+          <li>Run fiction searches and watch latency stay high.</li>
+          <li>Open Grafana and compare genre, cache, and trace timings.</li>
+          <li>Disable the bad cache flag and confirm the dashboard recovers.</li>
+        </ol>
+        <div class="callout">
+          <strong>Blog thesis</strong>
+          <p>The domain is books, but the work is production investigation: symptoms become signals, signals become evidence, and evidence becomes an explanation.</p>
+        </div>
+      </aside>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
